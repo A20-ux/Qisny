@@ -2842,51 +2842,55 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
                 '$roleKey-message-attachment:${widget.message.id}:$partIndex',
               ),
               path: SandboxPathResolver.fix(uri),
-              builder: (context, button, time) => Container(
-                padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? cs.onSurface.withValues(alpha: 0.08)
-                      : cs.surface.withValues(alpha: 0.92),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: cs.outlineVariant.withValues(alpha: 0.18),
+              builder: (context, button, time) {
+                final accent = cs.primary;
+                final muted = cs.onSurface.withValues(alpha: 0.42);
+                return Container(
+                  constraints: const BoxConstraints(maxWidth: 300),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 7,
                   ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    button,
-                    const SizedBox(width: 4),
-                    // The name yields width so the button and time always fit.
-                    Flexible(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 180),
-                        child: Text(
-                          d.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: cs.onSurface.withValues(alpha: 0.86),
+                  decoration: BoxDecoration(
+                    color: cs.surfaceContainerHighest.withValues(alpha: 0.72),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: cs.outlineVariant.withValues(alpha: 0.28),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconTheme(
+                        data: IconThemeData(color: accent, size: 20),
+                        child: button,
+                      ),
+                      const SizedBox(width: 9),
+                      SizedBox(
+                        width: 112,
+                        height: 30,
+                        child: CustomPaint(
+                          painter: _ChatVoiceWaveformPainter(
+                            activeColor: accent,
+                            inactiveColor: muted,
                           ),
                         ),
                       ),
-                    ),
-                    if (time != null) ...[
                       const SizedBox(width: 8),
                       Text(
-                        time,
+                        time ?? d.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 11,
                           fontFeatures: const [FontFeature.tabularFigures()],
-                          color: cs.onSurface.withValues(alpha: 0.55),
+                          color: cs.onSurface.withValues(alpha: 0.68),
                         ),
                       ),
                     ],
-                  ],
-                ),
-              ),
+                  ),
+                );
+              },
             ),
           );
           continue;
@@ -9124,4 +9128,72 @@ mixin _StoredTimelineState<T extends StatefulWidget> on State<T> {
     storeViewState();
     super.dispose();
   }
+}
+
+class _ChatVoiceWaveformPainter extends CustomPainter {
+  const _ChatVoiceWaveformPainter({
+    required this.activeColor,
+    required this.inactiveColor,
+  });
+
+  final Color activeColor;
+  final Color inactiveColor;
+
+  static const _heights = <double>[
+    8,
+    15,
+    21,
+    12,
+    25,
+    17,
+    10,
+    23,
+    14,
+    27,
+    18,
+    11,
+    22,
+    16,
+    26,
+    12,
+    19,
+    28,
+    14,
+    9,
+    23,
+    17,
+    25,
+    12,
+    20,
+    15,
+    27,
+    10,
+    18,
+    24,
+    13,
+    21,
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 2.4;
+    final gap = size.width / _heights.length;
+    for (var i = 0; i < _heights.length; i++) {
+      paint.color = i < _heights.length * 0.42 ? activeColor : inactiveColor;
+      final h = _heights[i];
+      final x = gap * i + gap / 2;
+      canvas.drawLine(
+        Offset(x, (size.height - h) / 2),
+        Offset(x, (size.height + h) / 2),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ChatVoiceWaveformPainter oldDelegate) =>
+      activeColor != oldDelegate.activeColor ||
+      inactiveColor != oldDelegate.inactiveColor;
 }
