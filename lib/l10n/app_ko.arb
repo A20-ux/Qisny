@@ -5889,5 +5889,8 @@
   "compressionPartsDone": "{count, plural, other{{count}개 부분 완료}}",
   "compressionMethod": "압축 방식",
   "compressionTextSummary": "텍스트 요약",
-  "compressionBackgroundAndTools": "배경 및 도구"
+  "compressionBackgroundAndTools": "배경 및 도구",
+  "backupImportContentsTitle": "이 백업에 없는 항목",
+  "backupImportContentsBody": "아래 항목은 백업 파일에 없어 가져오지 않습니다. 계속 가져올까요?",
+  "backupImportContentsContinue": "계속 가져오기"
 }

@@ -19256,6 +19256,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get compressionBackgroundAndTools => '背景与工具';
+
+  @override
+  String get backupImportContentsTitle => '备份里没有这些内容';
+
+  @override
+  String get backupImportContentsBody => '下面的分类不在这份备份文件里，导入后不会恢复。仍要继续导入吗？';
+
+  @override
+  String get backupImportContentsContinue => '仍要导入';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -38510,6 +38519,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get compressionBackgroundAndTools => '背景与工具';
+
+  @override
+  String get backupImportContentsTitle => '备份里没有这些内容';
+
+  @override
+  String get backupImportContentsBody => '下面的分类不在这份备份文件里，导入后不会恢复。仍要继续导入吗？';
+
+  @override
+  String get backupImportContentsContinue => '仍要导入';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -57874,4 +57892,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get compressionBackgroundAndTools => '背景與工具';
+
+  @override
+  String get backupImportContentsTitle => '備份裡沒有這些內容';
+
+  @override
+  String get backupImportContentsBody => '下面的分類不在這份備份檔案裡，匯入後不會還原。仍要繼續匯入嗎？';
+
+  @override
+  String get backupImportContentsContinue => '仍要匯入';
 }

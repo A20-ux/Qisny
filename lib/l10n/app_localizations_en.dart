@@ -20482,4 +20482,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compressionBackgroundAndTools => 'Background and tools';
+
+  @override
+  String get backupImportContentsTitle => 'Missing from this backup';
+
+  @override
+  String get backupImportContentsBody =>
+      'These categories are not in the backup file, so importing will not restore them. Import anyway?';
+
+  @override
+  String get backupImportContentsContinue => 'Import anyway';
 }

@@ -20594,4 +20594,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compressionBackgroundAndTools => 'Arka plan ve araçlar';
+
+  @override
+  String get backupImportContentsTitle => 'Bu yedekte yok';
+
+  @override
+  String get backupImportContentsBody =>
+      'Bu kategoriler yedek dosyasında yok, içe aktarınca geri gelmez. Yine de içe aktarılsın mı?';
+
+  @override
+  String get backupImportContentsContinue => 'Yine de içe aktar';
 }

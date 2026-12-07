@@ -26581,5 +26581,8 @@
   "compressionBackgroundAndTools": "Background and tools",
   "@compressionBackgroundAndTools": {
     "description": "Expandable section in manual compression for optional reference sources, tool references and world book matching in this conversation."
-  }
+  },
+  "backupImportContentsTitle": "Missing from this backup",
+  "backupImportContentsBody": "These categories are not in the backup file, so importing will not restore them. Import anyway?",
+  "backupImportContentsContinue": "Import anyway"
 }

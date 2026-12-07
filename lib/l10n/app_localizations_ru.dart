@@ -20883,4 +20883,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compressionBackgroundAndTools => 'Фон и инструменты';
+
+  @override
+  String get backupImportContentsTitle => 'Отсутствует в этой резервной копии';
+
+  @override
+  String get backupImportContentsBody =>
+      'Эти категории отсутствуют в файле резервной копии и не будут восстановлены. Всё равно импортировать?';
+
+  @override
+  String get backupImportContentsContinue => 'Импортировать';
 }

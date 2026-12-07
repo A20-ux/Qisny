@@ -19853,4 +19853,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get compressionBackgroundAndTools => '배경 및 도구';
+
+  @override
+  String get backupImportContentsTitle => '이 백업에 없는 항목';
+
+  @override
+  String get backupImportContentsBody =>
+      '아래 항목은 백업 파일에 없어 가져오지 않습니다. 계속 가져올까요?';
+
+  @override
+  String get backupImportContentsContinue => '계속 가져오기';
 }

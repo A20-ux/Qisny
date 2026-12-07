@@ -3752,6 +3752,54 @@ class DataSync {
     }
   }
 
+  /// 读取一份未加密备份里实际包含的分类。
+  ///
+  /// 优先用 manifest 的 scope；老备份没有 scope 时按 settings.json 的键推断。
+  /// 加密备份、读不出来的文件返回 null。
+  static Future<Set<BackupCategory>?> inspectBackupCategories(File file) async {
+    try {
+      if (!await file.exists() || await BackupEncryption.isEncrypted(file)) {
+        return null;
+      }
+      final inputStream = InputFileStream(file.path);
+      try {
+        final archive = ZipDecoder().decodeStream(inputStream);
+        Map<String, dynamic>? manifest;
+        Map<String, dynamic>? settings;
+        for (final entry in archive.files) {
+          if (!entry.isFile) continue;
+          final name = _zipEntryName(entry.name);
+          if (name == _manifestEntryName) {
+            if (entry.size > BackupArchiveLimits.manifestBytes) continue;
+            final decoded = jsonDecode(utf8.decode(entry.readBytes()!));
+            if (decoded is Map<String, dynamic>) manifest = decoded;
+          } else if (name == 'settings.json') {
+            if (entry.size > BackupArchiveLimits.settingsBytes) continue;
+            final decoded = jsonDecode(utf8.decode(entry.readBytes()!));
+            if (decoded is Map<String, dynamic>) settings = decoded;
+          }
+        }
+        final scope = manifest?['scope'];
+        if (scope is Map) {
+          return {
+            for (final category in BackupCategory.values)
+              if (scope[category.name] == true) category,
+          };
+        }
+        if (settings == null) return null;
+        return {
+          BackupCategory.chats,
+          for (final key in settings.keys)
+            BackupContentFilter.categoryForKey(key.toString()),
+        };
+      } finally {
+        await inputStream.close();
+      }
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _restoreFromBackupFile(
     File file,
     WebDavConfig cfg, {

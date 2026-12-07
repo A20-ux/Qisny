@@ -7285,5 +7285,8 @@
   "compressionPartsDone": "已完成 {count} 段",
   "compressionMethod": "压缩方式",
   "compressionTextSummary": "文本摘要",
-  "compressionBackgroundAndTools": "背景与工具"
+  "compressionBackgroundAndTools": "背景与工具",
+  "backupImportContentsTitle": "备份里没有这些内容",
+  "backupImportContentsBody": "下面的分类不在这份备份文件里，导入后不会恢复。仍要继续导入吗？",
+  "backupImportContentsContinue": "仍要导入"
 }

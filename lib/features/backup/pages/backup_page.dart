@@ -22,6 +22,7 @@ import '../../../core/providers/s3_backup_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/services/chat/chat_service.dart';
 import '../../../core/services/backup/backup_cancel_token.dart';
+import '../../../core/services/backup/data_sync.dart';
 import '../backup_task_runner.dart';
 import 'local_snapshots_page.dart';
 import '../widgets/backup_progress_dialog.dart';
@@ -36,6 +37,7 @@ import '../forward_compat_consent_dialog.dart';
 import '../backup_restart_dialog.dart';
 import '../widgets/backup_reminder_helpers.dart';
 import '../widgets/backup_scope_tile.dart';
+import '../widgets/backup_category_labels.dart';
 import '../widgets/backup_encryption_tile.dart';
 import '../widgets/storage_migration_notice_button.dart';
 import 'package:Kelivo/theme/app_semantic_colors.dart';
@@ -1274,6 +1276,62 @@ class _BackupPageState extends State<BackupPage> {
     );
   }
 
+  /// 导入前检查备份里实际有哪些分类，缺的提前讲清楚，避免“导完发现没有”。
+  Future<bool> _confirmBackupCategories(BuildContext context, File file) async {
+    final categories = await DataSync.inspectBackupCategories(file);
+    if (categories == null) return true;
+    final missing = [
+      for (final category in BackupCategory.values)
+        if (!categories.contains(category) &&
+            category != BackupCategory.settings)
+          category,
+    ];
+    if (missing.isEmpty || !context.mounted) return true;
+    final l10n = AppLocalizations.of(context)!;
+    final cs = Theme.of(context).colorScheme;
+    final proceed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.backupImportContentsTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.backupImportContentsBody),
+              const SizedBox(height: 10),
+              for (final category in missing)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      Text(
+                        '✗',
+                        style: TextStyle(color: cs.error, fontSize: 13),
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(child: Text(category.label(l10n))),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.homePageCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.backupImportContentsContinue),
+          ),
+        ],
+      ),
+    );
+    return proceed ?? false;
+  }
+
   Future<void> _doImportLocal(BuildContext context, BackupProvider vm) async {
     final cfg = context.read<SettingsProvider>().webDavConfig;
     final l10n = AppLocalizations.of(context)!;
@@ -1297,6 +1355,8 @@ class _BackupPageState extends State<BackupPage> {
     final decision = await resolveForwardCompatibility(context, file);
     if (!context.mounted) return;
     if (decision == ForwardCompatDecision.cancelled) return;
+    if (!await _confirmBackupCategories(context, file)) return;
+    if (!context.mounted) return;
     if (decision == ForwardCompatDecision.unreadable) {
       showAppSnackBar(context, message: l10n.backupPageSchemaTooNewMessage);
       return;

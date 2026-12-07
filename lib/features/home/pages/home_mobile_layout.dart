@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform;
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -10,13 +8,11 @@ import 'dart:ui' as ui;
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/interactive_drawer.dart';
 import '../widgets/side_drawer.dart';
-import '../widgets/conversation_title_builder.dart';
 import '../../../icons/lucide_adapter.dart';
 import '../../../core/providers/user_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/providers/assistant_provider.dart';
 import '../../../core/services/haptics.dart';
-import '../../../shared/animations/widgets.dart';
 import '../../../shared/widgets/ios_tactile.dart';
 import '../../../shared/widgets/frosted_glass.dart';
 import '../../../shared/widgets/frosted_icon_button.dart';
@@ -24,8 +20,7 @@ import '../../chat/widgets/frosted/chat_frosted_backdrop.dart';
 import '../../chat/widgets/chat_assistant_background.dart';
 import '../widgets/assistant_avatar.dart';
 import '../widgets/assistant_entry_actions.dart';
-
-import 'package:Kelivo/theme/app_font_weights.dart';
+import '../widgets/mobile_sidebar_profile_sheet.dart';
 
 /// Mobile layout scaffold for the home page
 /// This widget handles only the structural layout - AppBar, drawer, body structure
@@ -142,25 +137,6 @@ class HomeMobileScaffold extends StatelessWidget {
   }
 
   PreferredSizeWidget _buildAppBar(BuildContext context, ColorScheme cs) {
-    final isDesktopPlatform =
-        defaultTargetPlatform == TargetPlatform.macOS ||
-        defaultTargetPlatform == TargetPlatform.windows ||
-        defaultTargetPlatform == TargetPlatform.linux;
-    final useNewAssistantAvatarUx = context
-        .watch<SettingsProvider>()
-        .useNewAssistantAvatarUx;
-    final conversationTitle = ConversationTitleBuilder(
-      conversationId: conversationId,
-      isTemporary: temporaryConversationEnabled,
-      builder: (context, title) => AnimatedTextSwap(
-        text: title,
-        style: TextStyle(
-          fontSize: isDesktopPlatform ? 14 : 16,
-          fontWeight: AppFontWeights.medium,
-        ),
-      ),
-    );
-
     return AppBar(
       systemOverlayStyle: (Theme.of(context).brightness == Brightness.dark)
           ? const SystemUiOverlayStyle(
@@ -204,38 +180,13 @@ class HomeMobileScaffold extends StatelessWidget {
         child: FrostedGlass(
           radius: 999,
           blur: 20,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (useNewAssistantAvatarUx) ...[
-                _buildAssistantTitleAvatar(context),
-                const SizedBox(width: 8),
-              ],
-              Flexible(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    conversationTitle,
-                    if (providerName != null && modelDisplay != null)
-                      InkWell(
-                        borderRadius: BorderRadius.circular(6),
-                        onTap: onSelectModel,
-                        child: AnimatedTextSwap(
-                          text: '$modelDisplay ($providerName)',
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: cs.onSurface.withValues(alpha: 0.6),
-                            fontWeight: AppFontWeights.medium,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+              _buildAssistantTitleAvatar(context),
+              const SizedBox(width: 2),
+              const SidebarUserAvatar(size: 28),
             ],
           ),
         ),

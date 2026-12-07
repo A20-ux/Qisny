@@ -5889,5 +5889,8 @@
   "compressionPartsDone": "{count, plural, one{{count} bölüm tamamlandı} other{{count} bölüm tamamlandı}}",
   "compressionMethod": "Sıkıştırma yöntemi",
   "compressionTextSummary": "Metin özeti",
-  "compressionBackgroundAndTools": "Arka plan ve araçlar"
+  "compressionBackgroundAndTools": "Arka plan ve araçlar",
+  "backupImportContentsTitle": "Bu yedekte yok",
+  "backupImportContentsBody": "Bu kategoriler yedek dosyasında yok, içe aktarınca geri gelmez. Yine de içe aktarılsın mı?",
+  "backupImportContentsContinue": "Yine de içe aktar"
 }

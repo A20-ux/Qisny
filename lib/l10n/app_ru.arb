@@ -5889,5 +5889,8 @@
   "compressionPartsDone": "{count, plural, one{{count} часть завершена} few{{count} части завершены} many{{count} частей завершено} other{{count} части завершены}}",
   "compressionMethod": "Способ сжатия",
   "compressionTextSummary": "Текстовая сводка",
-  "compressionBackgroundAndTools": "Фон и инструменты"
+  "compressionBackgroundAndTools": "Фон и инструменты",
+  "backupImportContentsTitle": "Отсутствует в этой резервной копии",
+  "backupImportContentsBody": "Эти категории отсутствуют в файле резервной копии и не будут восстановлены. Всё равно импортировать?",
+  "backupImportContentsContinue": "Импортировать"
 }

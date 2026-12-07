@@ -35476,6 +35476,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Background and tools'**
   String get compressionBackgroundAndTools;
+
+  /// No description provided for @backupImportContentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing from this backup'**
+  String get backupImportContentsTitle;
+
+  /// No description provided for @backupImportContentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These categories are not in the backup file, so importing will not restore them. Import anyway?'**
+  String get backupImportContentsBody;
+
+  /// No description provided for @backupImportContentsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Import anyway'**
+  String get backupImportContentsContinue;
 }
 
 class _AppLocalizationsDelegate
