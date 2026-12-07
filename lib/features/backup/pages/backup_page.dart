@@ -1207,7 +1207,7 @@ class _BackupPageState extends State<BackupPage> {
         imported = await CherryImporter.importFromCherryStudio(
           file: File(path),
           mode: mode,
-          scope: context.read<SettingsProvider>().webDavConfig.scope,
+          scope: const BackupScope(),
           businessRepository: businessRepository,
           chatService: cs,
           onProgress: handle.report,
@@ -1253,7 +1253,7 @@ class _BackupPageState extends State<BackupPage> {
         imported = await ChatboxImporter.importFromChatbox(
           file: File(path),
           mode: mode,
-          scope: context.read<SettingsProvider>().webDavConfig.scope,
+          scope: const BackupScope(),
           businessRepository: businessRepository,
           chatService: cs,
           onProgress: handle.report,
@@ -1307,7 +1307,9 @@ class _BackupPageState extends State<BackupPage> {
         context,
         (handle) => vm.restoreFromLocalFile(
           file,
-          cfg,
+          // 恢复以备份文件自身声明的范围为准：这里传“全部”，
+          // 免得本地备份范围里未勾选的分类把备份里的模型/供应商挡掉。
+          cfg.copyWith(scope: const BackupScope()),
           mode: mode,
           onProgress: handle.report,
           cancelToken: handle.cancelToken,

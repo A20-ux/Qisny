@@ -102,7 +102,8 @@ class _DesktopBackupPaneState extends State<DesktopBackupPane> {
       title: l10n.backupPageImportBackupFile,
       task: (handle) => backupProvider.restoreFromLocalFile(
         file,
-        cfg,
+        // 同上：本地文件恢复不受“备份范围”勾选影响。
+        cfg.copyWith(scope: const BackupScope()),
         mode: mode,
         onProgress: handle.report,
         cancelToken: handle.cancelToken,
@@ -761,10 +762,7 @@ class _DesktopBackupPaneState extends State<DesktopBackupPane> {
                                 await CherryImporter.importFromCherryStudio(
                                   file: f,
                                   mode: mode,
-                                  scope: context
-                                      .read<SettingsProvider>()
-                                      .webDavConfig
-                                      .scope,
+                                  scope: const BackupScope(),
                                   businessRepository: context
                                       .read<BusinessRepository>(),
                                   chatService: chat,
@@ -822,10 +820,7 @@ class _DesktopBackupPaneState extends State<DesktopBackupPane> {
                             imported = await ChatboxImporter.importFromChatbox(
                               file: f,
                               mode: mode,
-                              scope: context
-                                  .read<SettingsProvider>()
-                                  .webDavConfig
-                                  .scope,
+                              scope: const BackupScope(),
                               businessRepository: context
                                   .read<BusinessRepository>(),
                               chatService: chat,
