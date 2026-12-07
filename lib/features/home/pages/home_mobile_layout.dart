@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import 'dart:ui' as ui;
 
 import '../../../l10n/app_localizations.dart';
@@ -17,10 +18,13 @@ import '../../../core/providers/assistant_provider.dart';
 import '../../../core/services/haptics.dart';
 import '../../../shared/animations/widgets.dart';
 import '../../../shared/widgets/ios_tactile.dart';
+import '../../../shared/widgets/frosted_glass.dart';
+import '../../../shared/widgets/frosted_icon_button.dart';
 import '../../chat/widgets/frosted/chat_frosted_backdrop.dart';
 import '../../chat/widgets/chat_assistant_background.dart';
 import '../widgets/assistant_avatar.dart';
 import '../widgets/assistant_entry_actions.dart';
+
 import 'package:Kelivo/theme/app_font_weights.dart';
 
 /// Mobile layout scaffold for the home page
@@ -175,10 +179,11 @@ class HomeMobileScaffold extends StatelessWidget {
       scrolledUnderElevation: 0,
       leading: Builder(
         builder: (context) {
-          return IosIconButton(
+          return FrostedIconButton(
             size: 20,
             padding: const EdgeInsets.all(8),
-            minSize: 40,
+            diameter: 40,
+            blur: 14,
             builder: (color) => SvgPicture.asset(
               'assets/icons/list.svg',
               width: 14,
@@ -196,56 +201,58 @@ class HomeMobileScaffold extends StatelessWidget {
       centerTitle: true,
       title: Container(
         constraints: const BoxConstraints(maxWidth: 260),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(
-          color: cs.surfaceContainerHighest.withValues(alpha: 0.72),
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (useNewAssistantAvatarUx) ...[
-              _buildAssistantTitleAvatar(context),
-              const SizedBox(width: 8),
-            ],
-            Flexible(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  conversationTitle,
-                  if (providerName != null && modelDisplay != null)
-                    InkWell(
-                      borderRadius: BorderRadius.circular(6),
-                      onTap: onSelectModel,
-                      child: AnimatedTextSwap(
-                        text: '$modelDisplay ($providerName)',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: cs.onSurface.withValues(alpha: 0.6),
-                          fontWeight: AppFontWeights.medium,
+        child: FrostedGlass(
+          radius: 999,
+          blur: 20,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (useNewAssistantAvatarUx) ...[
+                _buildAssistantTitleAvatar(context),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    conversationTitle,
+                    if (providerName != null && modelDisplay != null)
+                      InkWell(
+                        borderRadius: BorderRadius.circular(6),
+                        onTap: onSelectModel,
+                        child: AnimatedTextSwap(
+                          text: '$modelDisplay ($providerName)',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: cs.onSurface.withValues(alpha: 0.6),
+                            fontWeight: AppFontWeights.medium,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       actions: [
-        IosIconButton(
+        FrostedIconButton(
           size: 20,
-          minSize: 44,
+          diameter: 44,
+          blur: 14,
           onTap: onOpenMiniMap,
           semanticLabel: AppLocalizations.of(context)!.miniMapTooltip,
           icon: Lucide.Map,
         ),
-        IosIconButton(
+        FrostedIconButton(
           size: 22,
-          minSize: 44,
+          diameter: 44,
+          blur: 14,
           onTap: () async {
             if (canToggleTemporaryConversation) {
               await onToggleTemporaryConversation();
